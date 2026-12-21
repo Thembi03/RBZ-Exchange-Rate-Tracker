@@ -1,0 +1,5 @@
+*
+!rate_tracker/
+!requirements.txt
+!dashboard.py
+**/__pycache__
