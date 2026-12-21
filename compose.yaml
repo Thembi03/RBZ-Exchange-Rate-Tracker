@@ -1,0 +1,15 @@
+x-app: &app
+  build: .
+  volumes: ["./data:/app/data"]
+  restart: unless-stopped
+services:
+  dashboard:
+    <<: *app
+    ports: ["127.0.0.1:8501:8501"]
+  api:
+    <<: *app
+    command: python -m uvicorn rate_tracker.api:app --host 0.0.0.0
+    ports: ["127.0.0.1:8000:8000"]
+  scheduler:
+    <<: *app
+    command: python -m rate_tracker.schedule

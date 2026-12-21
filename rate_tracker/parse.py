@@ -45,7 +45,13 @@ def parse_table(rows):
 
 
 def extract_date(rows):
-    return datetime.strptime(rows[0][0].strip(), "%A, %d %B %Y").date()
+    label = rows[0][0].strip()
+    for pattern in ("%A, %d %B %Y", "%A, %B %d, %Y"):
+        try:
+            return datetime.strptime(label, pattern).date()
+        except ValueError:
+            continue
+    raise ValueError(f"Unknown bulletin date: {label}")
 
 
 def parse_pdf(path, expected):

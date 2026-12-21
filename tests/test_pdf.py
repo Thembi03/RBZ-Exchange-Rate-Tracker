@@ -28,3 +28,8 @@ def test_wrong_day():
 def test_bad_rate(bad):
     with pytest.raises(ValueError):
         parse_row(["USD", "", bad, "1", "1", "1", "1", "1"])
+
+
+def test_month_first():
+    from rate_tracker.parse import extract_date
+    assert extract_date([["Friday, December 4, 2026"]]) == date(2026, 12, 4)
